@@ -1,0 +1,16 @@
+# Credenciais reais do banco
+.env
+
+# Ambientes virtuais
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets locais para testes
+data/

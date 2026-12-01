@@ -23,28 +23,26 @@ extração, transformação, modelagem, carga, orquestração e qualidade.
 - **Pipelines:** ETL/ELT, ingestão de CSV e API, validação e orquestração.
 - **Projetos:** aplicações pequenas que juntam as peças em um fluxo completo.
 
-## Estrutura planejada
+## Estrutura
 
 ```text
-.
-├── python/
-│   ├── fundamentos/      # sintaxe, coleções, funções, OOP, arquivos
-│   ├── pandas/           # limpeza, transformação e análise
-│   ├── ingestao/         # CSV, JSON, APIs e banco de dados
-│   └── projetos/         # scripts e pipelines em Python
+estudos-engenharia-de-dados/
+├── python-dados/
+│   ├── fundamentos/          # fundamentos, estruturas de dados e leitura inicial
+│   └── tratamento/           # limpeza, renomeação de colunas e carga no banco (ETL)
 ├── sql/
-│   ├── fundamentos/      # SELECT, JOIN, GROUP BY, subqueries
-│   ├── modelagem/        # DDL, normalização, chaves e índices
-│   ├── analytics/        # CTEs, window functions, agregações
-│   └── otimizacao/       # EXPLAIN, índices e boas práticas
-├── projetos/             # pipelines completos (Python + SQL)
-├── dados/                # apenas dados fictícios ou de exemplo
-├── docs/                 # anotações e referências
+│   └── modelagem_tabelas.sql # scripts DDL (CREATE TABLE), tipos de dados e queries
+├── data/                     # datasets locais para testes (ignorado pelo Git)
+├── .env                      # credenciais reais do banco (ignorado pelo Git)
+├── .env.example              # modelo público das variáveis de ambiente
+├── .gitignore                # bloqueia .env, venv/, __pycache__/, .ipynb_checkpoints/ e data/
+├── requirements.txt          # dependências (pandas, SQLAlchemy, psycopg2-binary, python-dotenv)
 └── README.md
 ```
 
-Cada pasta de estudo terá um `README.md` curto explicando o objetivo, os
-arquivos e como executar os exemplos.
+As pastas `python-dados/fundamentos/` e `python-dados/tratamento/` começam
+vazias (com `.gitkeep`) e recebem os scripts conforme a trilha avança. `data/` e
+`.env` ficam fora do Git.
 
 ## Tecnologias
 
@@ -52,7 +50,8 @@ arquivos e como executar os exemplos.
 |---|---|
 | Python 3.12+ | linguagem principal dos scripts e pipelines |
 | pandas | manipulação e transformação de dados |
-| SQLAlchemy + psycopg | acesso ao PostgreSQL a partir do Python |
+| SQLAlchemy + psycopg2 | acesso ao PostgreSQL a partir do Python |
+| python-dotenv | leitura das variáveis do arquivo `.env` |
 | PostgreSQL 16+ | banco para modelagem e práticas de SQL |
 | pytest | testes dos scripts e das transformações |
 | Jupyter Notebook | exploração e anotações |
@@ -64,8 +63,8 @@ Pré-requisitos: Python 3.12+, Git e, para os estudos de SQL, um PostgreSQL loca
 ou em container.
 
 ```bash
-git clone https://github.com/GabrielMoreiraData/estudos-python-engenharia-de-dados.git
-cd estudos-python-engenharia-de-dados
+git clone https://github.com/GabrielMoreiraData/estudos-engenharia-de-dados.git
+cd estudos-engenharia-de-dados
 
 python -m venv .venv
 
@@ -75,13 +74,19 @@ python -m venv .venv
 # Linux/macOS
 source .venv/bin/activate
 
-pip install pandas sqlalchemy psycopg[binary] python-dotenv pytest
+pip install -r requirements.txt
+
+# Windows
+Copy-Item .env.example .env
+
+# Linux/macOS
+cp .env.example .env
 ```
 
 Credenciais de banco ficam em um arquivo `.env` local (nunca versionado):
 
 ```dotenv
-DATABASE_URL=postgresql+psycopg://usuario:senha@localhost:5432/estudos
+DATABASE_URL=postgresql+psycopg2://usuario:senha@localhost:5432/estudos
 ```
 
 ## Trilha de estudos
@@ -116,7 +121,7 @@ DATABASE_URL=postgresql+psycopg://usuario:senha@localhost:5432/estudos
 - Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `docs:`, `test:` e `chore:`.
 - Nenhum dado real, credencial ou informação pessoal é versionado. Use apenas
-  dados fictícios em `dados/` e variáveis de ambiente para segredos.
+  dados fictícios em `data/` e variáveis de ambiente para segredos.
 
 ## Referências
 
