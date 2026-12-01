@@ -21,6 +21,7 @@ extração, transformação, modelagem, carga, orquestração e qualidade.
 - **SQL:** consultas, joins, subqueries, CTEs, window functions e otimização.
 - **PostgreSQL:** DDL, modelagem, índices, transações e carga de dados.
 - **Pipelines:** ETL/ELT, ingestão de CSV e API, validação e orquestração.
+- **Notebooks:** conexão com PostgreSQL via psycopg2 e carga com SQLAlchemy.
 - **Projetos:** aplicações pequenas que juntam as peças em um fluxo completo.
 
 ## Estrutura
@@ -86,7 +87,14 @@ cp .env.example .env
 Credenciais de banco ficam em um arquivo `.env` local (nunca versionado):
 
 ```dotenv
-DATABASE_URL=postgresql+psycopg2://usuario:senha@localhost:5432/estudos
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/estudos
+```
+
+Os notebooks usam o dataset `data/V_OCORRENCIA_AMPLA.json`. Copie o arquivo
+para essa pasta (ela é ignorada pelo Git) e crie o banco:
+
+```sql
+CREATE DATABASE estudos;
 ```
 
 ## Trilha de estudos
