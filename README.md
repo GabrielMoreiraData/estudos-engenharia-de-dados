@@ -30,9 +30,11 @@ extração, transformação, modelagem, carga, orquestração e qualidade.
 estudos-engenharia-de-dados/
 ├── python-dados/
 │   ├── fundamentos/          # fundamentos, estruturas de dados e leitura inicial
-│   └── tratamento/           # limpeza, renomeação de colunas e carga no banco (ETL)
+│   ├── tratamento/           # limpeza, renomeação de colunas e carga no banco (ETL)
+│   └── fazendo-feitos/       # exercícios convertidos de .ipynb para .py
 ├── sql/
-│   └── modelagem_tabelas.sql # scripts DDL (CREATE TABLE), tipos de dados e queries
+│   ├── modelagem_tabelas.sql # scripts DDL (CREATE TABLE), tipos de dados e queries
+│   └── selecionar_ano.sql    # filtros e delete por ano (extração de data)
 ├── data/                     # datasets locais para testes (ignorado pelo Git)
 ├── .env                      # credenciais reais do banco (ignorado pelo Git)
 ├── .env.example              # modelo público das variáveis de ambiente
