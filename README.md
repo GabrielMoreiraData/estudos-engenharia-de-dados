@@ -100,12 +100,12 @@ CREATE DATABASE estudos;
 
 ## Trilha de estudos
 
-- [ ] **1. Python essencial** — tipos, coleções, funções, módulos, erros e arquivos
-- [ ] **2. Python aplicado** — OOP, ambientes virtuais, dependências e testes
-- [ ] **3. SQL essencial** — SELECT, filtros, JOINs, agregações e subqueries
+- [x] **1. Python essencial** — tipos, coleções, funções, módulos, erros e arquivos
+- [x] **2. Python aplicado** — OOP, ambientes virtuais, dependências e testes
+- [x] **3. SQL essencial** — SELECT, filtros, JOINs, agregações e subqueries
 - [ ] **4. SQL avançado** — CTEs, window functions e otimização com `EXPLAIN`
 - [ ] **5. Modelagem** — normalização, chaves, índices e DDL no PostgreSQL
-- [ ] **6. pandas** — limpeza, transformação, joins e escrita em Parquet
+- [x] **6. pandas** — limpeza, transformação, joins e escrita em Parquet
 - [ ] **7. ETL/ELT** — extração de CSV/API, transformação e carga no banco
 - [ ] **8. Qualidade** — validação de dados, testes e idempotência
 - [ ] **9. Orquestração** — Airflow ou Prefect para agendar o pipeline
