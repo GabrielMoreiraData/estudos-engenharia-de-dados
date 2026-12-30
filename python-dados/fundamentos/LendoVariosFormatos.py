@@ -4,8 +4,8 @@ import pandas as pd
 
 # %%
 
-# JSON 
-origem_pasta = r"data/V_OCORRENCIA_AMPLA.json"
+# JSON (recorte de 5 colunas, orientado por indice)
+origem_pasta = r"data/V_OCORRENCIA_AMPLA_mapeamento.json"
 df_json=pd.read_json(origem_pasta, orient="index")
 df_json.head()
 
