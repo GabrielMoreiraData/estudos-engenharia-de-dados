@@ -34,17 +34,17 @@ estudos-engenharia-de-dados/
 ├── sql/
 │   ├── modelagem_tabelas.sql # scripts DDL (CREATE TABLE), tipos de dados e queries
 │   └── selecionar_ano.sql    # filtros e delete por ano (extração de data)
-├── data/                     # datasets locais para testes (ignorado pelo Git)
+├── data/                     # datasets de estudo (ANAC e CSVs do MySQL) versionados
 ├── .env                      # credenciais reais do banco (ignorado pelo Git)
 ├── .env.example              # modelo público das variáveis de ambiente
-├── .gitignore                # bloqueia .env, venv/, __pycache__/, .ipynb_checkpoints/ e data/
+├── .gitignore                # bloqueia .env, venv/, __pycache__/ e .ipynb_checkpoints/
 ├── requirements.txt          # dependências (pandas, SQLAlchemy, psycopg2-binary, python-dotenv)
 └── README.md
 ```
 
 As pastas `python-dados/fundamentos/` e `python-dados/tratamento/` começam
-vazias (com `.gitkeep`) e recebem os scripts conforme a trilha avança. `data/` e
-`.env` ficam fora do Git.
+vazias (com `.gitkeep`) e recebem os scripts conforme a trilha avança. Os
+datasets ficam em `data/` e são versionados; apenas o `.env` fica fora do Git.
 
 ## Tecnologias
 
@@ -91,8 +91,11 @@ Credenciais de banco ficam em um arquivo `.env` local (nunca versionado):
 DATABASE_URL=postgresql://usuario:senha@localhost:5432/estudos
 ```
 
-Os notebooks usam o dataset `data/V_OCORRENCIA_AMPLA.json`. Copie o arquivo
-para essa pasta (ela é ignorada pelo Git) e crie o banco:
+Os scripts usam os datasets já versionados em `data/`: `V_OCORRENCIA_AMPLA.json`
+(completo, 45 colunas), `V_OCORRENCIA_AMPLA_mapeamento.json` (5 colunas, usado no
+`LendoVariosFormatos.py`), `.xlsx`, `.csv`, os arquivos Parquet e os CSVs do
+MySQL (`categories`, `stores`, `customers`, `products`, `orders`, `order_items`).
+Crie o banco:
 
 ```sql
 CREATE DATABASE estudos;
@@ -129,8 +132,8 @@ CREATE DATABASE estudos;
 - SQL com palavras-chave em maiúsculas e um arquivo por exercício ou consulta.
 - Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `docs:`, `test:` e `chore:`.
-- Nenhum dado real, credencial ou informação pessoal é versionado. Use apenas
-  dados fictícios em `data/` e variáveis de ambiente para segredos.
+- Credenciais não são versionadas: use variáveis de ambiente (`.env`). Em
+  `data/` entram apenas os datasets públicos de estudo.
 
 ## Referências
 
